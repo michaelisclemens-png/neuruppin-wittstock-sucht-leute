@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Neuruppin & Wittstock suchen Leute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: schmale Leseliste – oben kurze Bitte + Zahlen, darunter Suche/Filter (sticky) und die Firmenliste; Merkliste unten als Leiste */
+:root {
+  --bg: #f3f5f7;          /* helles Seen-Grau */
+  --surface: #ffffff;
+  --ink: #14202b;
+  --muted: #5c6b78;
+  --line: #dde3e9;
+  --brick: #2f6b4f;       /* Kiefernwald-Grün */
+  --brick-soft: #e2efe8;
+  --sea: #1f4e6b;
+  --sea-soft: #e3edf3;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f161c; --surface: #17212a; --ink: #e8eef3; --muted: #94a3b0; --line: #26333e;
+  --brick: #6fbf95; --brick-soft: #18302a; --sea: #8cc0de; --sea-soft: #1b2c38; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --ink: #e8eef3; --muted: #94a3b0; --line: #26333e;
+  --brick: #6fbf95; --brick-soft: #18302a; --sea: #8cc0de; --sea-soft: #1b2c38; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header { padding-block: 40px 22px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brick); }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 7vw, 54px); line-height: 1.02; letter-spacing: -.02em; margin: 10px 0 14px; text-wrap: balance; }
+.lead { max-width: 62ch; color: var(--ink); margin: 0; }
+.lead b { font-weight: 600; }
+.ask { margin-top: 14px; max-width: 62ch; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.stat b { font-family: var(--font-display); font-size: 26px; font-weight: 800; display: block; line-height: 1.1; }
+.stat span { font-size: 13px; color: var(--muted); }
+
+.controls { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 12px; border-bottom: 1px solid var(--line); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.search { flex: 1 1 240px; min-width: 0; position: relative; }
+.search input { width: 100%; font: inherit; padding: 11px 14px 11px 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+select { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; padding-bottom: 2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; font: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--sea); border-color: var(--sea); color: var(--surface); }
+.chip small { opacity: .7; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.count { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+ul.list { list-style: none; margin: 0; padding: 0 0 120px; }
+.firm { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.firm > div { min-width: 0; }
+.name { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.meta { font-size: 13px; color: var(--muted); }
+.jobs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.job { font-size: 12.5px; background: var(--sea-soft); color: var(--ink); border-radius: 6px; padding: 3px 8px; overflow-wrap: anywhere; }
+.more { font: inherit; font-size: 12.5px; background: none; border: 0; color: var(--sea); cursor: pointer; padding: 3px 4px; text-decoration: underline; text-underline-offset: 2px; }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.n { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; color: var(--brick); background: var(--brick-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.know { font: inherit; font-size: 12.5px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 6px 10px; cursor: pointer; white-space: nowrap; }
+.know[aria-pressed="true"] { background: var(--brick); border-color: var(--brick); color: var(--surface); }
+.empty { padding: 40px 0; color: var(--muted); text-align: center; }
+
+.tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--ink); color: var(--bg); padding-bottom: env(safe-area-inset-bottom, 0px); transform: translateY(110%); transition: transform .2s ease; }
+.tray.on { transform: none; }
+.tray .wrap { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding-block: 12px; flex-wrap: wrap; }
+.tray p { margin: 0; font-size: 14px; }
+.tray button { font: inherit; font-weight: 600; font-size: 14px; border: 0; border-radius: 9px; padding: 10px 14px; cursor: pointer; }
+.tray .copy2 { background: transparent; color: var(--bg); border: 1px solid currentColor; }
+.tray .wa { background: #1f9d55; color: #fff; font-weight: 600; font-size: 14px; border-radius: 9px; padding: 10px 14px; text-decoration: none; display: inline-flex; align-items: center; }
+.tray .clear { background: transparent; color: var(--bg); text-decoration: underline; padding-inline: 4px; }
+.tray textarea { position: absolute; left: -9999px; }
+footer { color: var(--muted); font-size: 12.5px; padding-block: 0 30px; }
+@media (prefers-reduced-motion: reduce) { .tray { transition: none; } }
+@media (max-width: 520px) { .stat b { font-size: 22px; } .firm { grid-template-columns: 1fr; } .side { flex-direction: row; align-items: center; justify-content: space-between; } }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="eyebrow">Wachstumspiloten · Social Recruiting · Neuruppin & Wittstock</div>
+  <h1>Kennst du jemanden in einer dieser Firmen?</h1>
+  <p class="lead">Wir suchen gerade <b>3 bis 5 Referenzkunden rund um Neuruppin und Wittstock</b>. Für sie erstellen wir Recruiting-Anzeigen auf Facebook und Instagram, <b>komplett kostenlos</b>. Alle Firmen auf dieser Liste suchen im Moment Personal.</p>
+  <p class="ask">Wenn du die Inhaberin, den Chef oder jemanden aus dem Team kennst: Tippe bei der Firma auf „Kenne ich“ und dann unten auf „An Clemens senden“. WhatsApp öffnet sich direkt im Chat mit Clemens, die Nachricht ist schon fertig – du musst nur noch auf Senden tippen. Eine kurze Vorstellung reicht völlig.</p>
+  <div class="stats" id="stats">
+    <div class="stat"><b id="s_f">–</b><span>Firmen suchen Personal</span></div>
+    <div class="stat"><b id="s_j">–</b><span>offene Stellen</span></div>
+    <div class="stat"><b>20 km</b><span>um Neuruppin & Wittstock</span></div>
+    <div class="stat"><b>Dez. 2026</b><span>Stand der Liste</span></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="row">
+      <label class="search" for="q">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Firma, Stelle oder Ort suchen" autocomplete="off" aria-label="Suchen">
+      </label>
+      <select id="sort" aria-label="Sortierung">
+        <option value="az">A–Z</option>
+        <option value="jobs">Meiste Stellen</option>
+        <option value="km">Nächste zuerst</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Bereich"></div>
+    <div class="count" id="count">Liste wird geladen …</div>
+  </div>
+</div>
+
+<main class="wrap"><ul class="list" id="list"></ul></main>
+<footer class="wrap">Die Liste stammt aus öffentlichen Stellenanzeigen. Ob eine Stelle noch offen ist, kann sich täglich ändern.</footer>
+
+<div class="tray" id="tray" aria-live="polite">
+  <div class="wrap">
+    <p id="trayText">0 Firmen markiert</p>
+    <div class="row"><button class="clear" id="clear" type="button">Leeren</button><button class="copy2" id="copy" type="button">Nur kopieren</button><a class="wa" id="wa" href="https://wa.me/491627271371" target="_blank" rel="noopener">An Clemens senden</a></div>
+    <textarea id="fallback" aria-hidden="true" tabindex="-1"></textarea>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let DATA = [], group = 'Alle', known = new Set(), open = new Set();
+try { known = new Set(JSON.parse(localStorage.getItem('kenne_nr_wk') || '[]')); } catch (e) {}
+const save = () => { try { localStorage.setItem('kenne_nr_wk', JSON.stringify([...known])); } catch (e) {} };
+const GROUPS = ['Gesundheit & Pflege', 'Handwerk & Bau', 'Kfz & Logistik', 'Kanzleien & Steuern', 'Immobilien & Versicherung', 'Gastronomie & Hotel', 'Technik, IT & Industrie', 'Sonstige'];
+
+function chips() {
+  const cnt = g => g === 'Alle' ? DATA.length : DATA.filter(f => f.g === g).length;
+  $('#chips').innerHTML = ['Alle', ...GROUPS].filter(g => cnt(g)).map(g =>
+    `<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="${g === group}">${esc(g)}<small>${cnt(g)}</small></button>`).join('');
+}
+function draw() {
+  const q = $('#q').value.trim().toLowerCase(), sort = $('#sort').value;
+  let list = DATA.filter(f => (group === 'Alle' || f.g === group) && (!q || (f.n + ' ' + f.o + ' ' + f.b + ' ' + f.j.join(' ')).toLowerCase().includes(q)));
+  if (sort === 'jobs') list = [...list].sort((a, b) => b.j.length - a.j.length || a.n.localeCompare(b.n, 'de'));
+  if (sort === 'km') list = [...list].sort((a, b) => a.km - b.km);
+  const jobs = list.reduce((s, f) => s + f.j.length, 0);
+  $('#count').textContent = `${list.length} Firmen · ${jobs} Stellen`;
+  $('#list').innerHTML = list.length ? list.map(f => {
+    const all = open.has(f.n), shown = all ? f.j : f.j.slice(0, 3);
+    return `<li class="firm"><div>
+        <div class="name">${esc(f.n)}</div>
+        <div class="meta">${esc(f.o)} · ${esc(f.b)}</div>
+        <div class="jobs">${shown.map(t => `<span class="job">${esc(t)}</span>`).join('')}${f.j.length > 3 ? `<button class="more" type="button" data-more="${esc(f.n)}">${all ? 'weniger' : `+${f.j.length - 3} weitere`}</button>` : ''}</div>
+      </div><div class="side">
+        <span class="n">${f.j.length} ${f.j.length === 1 ? 'Stelle' : 'Stellen'}</span>
+        <button class="know" type="button" data-know="${esc(f.n)}" aria-pressed="${known.has(f.n)}">${known.has(f.n) ? '✓ Kenne ich' : 'Kenne ich'}</button>
+      </div></li>`;
+  }).join('') : '<li class="empty">Keine Firma gefunden. Probier einen anderen Suchbegriff.</li>';
+  tray();
+}
+function tray() {
+  const n = known.size;
+  $('#tray').classList.toggle('on', n > 0);
+  $('#trayText').textContent = `${n} ${n === 1 ? 'Firma' : 'Firmen'} markiert`;
+  $('#wa').href = 'https://wa.me/491627271371?text=' + encodeURIComponent(text());
+}
+function text() {
+  const rows = DATA.filter(f => known.has(f.n)).map(f => `• ${f.n} (${f.o})`);
+  return `Hi Clemens, diese Firmen kenne ich:\n${rows.join('\n')}`;
+}
+
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; group = b.dataset.g; chips(); draw(); });
+$('#list').addEventListener('click', e => {
+  const k = e.target.closest('[data-know]'), m = e.target.closest('[data-more]');
+  if (k) { const n = k.dataset.know; known.has(n) ? known.delete(n) : known.add(n); save(); k.setAttribute('aria-pressed', known.has(n)); k.textContent = known.has(n) ? '✓ Kenne ich' : 'Kenne ich'; tray(); }
+  if (m) { const n = m.dataset.more; open.has(n) ? open.delete(n) : open.add(n); draw(); }
+});
+$('#q').addEventListener('input', draw);
+$('#sort').addEventListener('change', draw);
+$('#clear').addEventListener('click', () => { known.clear(); save(); draw(); });
+$('#copy').addEventListener('click', () => {
+  const t = text(), btn = $('#copy');
+  const done = () => { btn.textContent = 'Kopiert ✓'; setTimeout(() => btn.textContent = 'Nur kopieren', 2200); };
+  const fb = () => { const a = $('#fallback'); a.value = t; a.style.left = '0'; a.select(); try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Bitte markieren und kopieren'; } a.style.left = '-9999px'; };
+  try { navigator.clipboard.writeText(t).then(done, fb); } catch (e) { fb(); }
+});
+
+fetch('firmen.json').then(r => r.json()).then(d => {
+  const key = n => n.replace(/^[^0-9A-Za-zÄÖÜäöü]+/, '');
+  DATA = d.sort((x, y) => key(x.n).localeCompare(key(y.n), 'de'));
+  $('#s_f').textContent = d.length.toLocaleString('de-DE');
+  $('#s_j').textContent = d.reduce((s, f) => s + f.j.length, 0).toLocaleString('de-DE');
+  chips(); draw();
+}).catch(() => { $('#count').textContent = 'Die Liste konnte nicht geladen werden. Bitte Seite neu laden.'; });
+</script>
+</body>
+</html>
